@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := kube
-.PHONY: kube validate play down resources workspace
+.PHONY: kube validate play down resources workspace gateway-alias
 
-kube validate down resources workspace:
+kube validate down resources workspace gateway-alias:
 	$(MAKE) -f Makefile.skel $@
 
 play:
