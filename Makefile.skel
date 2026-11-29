@@ -1,4 +1,4 @@
-.PHONY: kube play down workspace gateway-alias resources validate
+.PHONY: kube play down workspace gateway-alias resources validate init sync
 
 NAMESPACE ?= skel
 USERNS ?= --userns=keep-id:uid=1001,gid=0
@@ -116,3 +116,13 @@ resources:
 			printf '(none)\n'; \
 		else exit $$status; fi; \
 	done
+
+init:
+	@url=$$(git config --local --get remote.origin.url) && \
+	rm -rf -- .git && \
+	git init --quiet && \
+	git remote add -- skel "$$url"
+
+sync:
+	git fetch skel
+	git restore --source=skel/main -- Makefile.skel
