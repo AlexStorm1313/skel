@@ -1,16 +1,6 @@
 .PHONY: down gateway-alias init kube play resources sync validate workspace
 
-# Git lists the primary checkout first, even when Make runs in a linked worktree.
-export NAMESPACE ?= $(shell \
-	checkout=$$(git rev-parse --show-toplevel 2>/dev/null || pwd); \
-	primary=$$(git worktree list --porcelain 2>/dev/null | sed -n '1s/^worktree //p'); \
-	if [ -n "$$primary" ] && [ "$$primary" != "$$checkout" ]; then \
-		printf '%s-' "$${primary##*/}"; \
-	fi; \
-	printf '%s\n' "$${checkout##*/}")
-USERNS ?= --userns=keep-id:uid=1001,gid=0
-IMAGE_PULL_POLICY ?= IfNotPresent
-export WORKSPACE_PATH ?= $(CURDIR)
+include .env.skel
 
 # Stop the deployment with Podman
 down:
