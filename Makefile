@@ -1,6 +1,6 @@
-.PHONY: kube validate play down resources workspace gateway-alias init sync
+.PHONY: down gateway-alias init kube play resources sync validate workspace
 
 export NAMESPACE := skel
 
-kube validate play down resources workspace gateway-alias init sync:
+down gateway-alias init kube play resources sync validate workspace:
 	$(MAKE) -f Makefile.skel $@
