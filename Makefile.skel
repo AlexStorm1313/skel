@@ -1,9 +1,8 @@
 .PHONY: kube play down workspace gateway-alias resources validate
 
 NAMESPACE ?= skel
-USERNS=--userns=keep-id:uid=1001,gid=0
-IMAGE_PULL_POLICY?=IfNotPresent
-# IMAGE_PULL_POLICY?=Always
+USERNS ?= --userns=keep-id:uid=1001,gid=0
+IMAGE_PULL_POLICY ?= IfNotPresent
 export WORKSPACE_PATH ?= $(CURDIR)
 
 # Generate deployment from Helm Chart
